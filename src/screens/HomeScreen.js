@@ -4,12 +4,12 @@ import Banner from '../Banner';
 import Row from '../Row';
 import MovieDetails from '../MovieDetails';
 import { requests } from '../api/requests';
-import { addToList } from '../myList';
+import { addToList, removeFromList, isInList } from '../myList';
 import Loader from 'react-loader-spinner';
 
 // One screen for all four tabs. `tab` is 'home', 'tv', 'movies' or 'new'
 // and decides which rows (see api/requests.js) are loaded.
-const HomeScreen = ({ user, tab = 'home' }) => {
+const HomeScreen = ({ user, myList = [], tab = 'home' }) => {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState([]);
   const [selected, setSelected] = useState(null);
@@ -47,10 +47,8 @@ const HomeScreen = ({ user, tab = 'home' }) => {
     };
   }, [user, tab]);
 
-  const handleAdd = (movie) => {
-    addToList(movie);
-    setSelected(null);
-  };
+  const handleAdd = (movie) => addToList(movie, myList);
+  const handleRemove = (movie) => removeFromList(movie, myList);
 
   if (loading) {
     return (
@@ -86,6 +84,9 @@ const HomeScreen = ({ user, tab = 'home' }) => {
               movies={row.data}
               large={row.large}
               onShowDetails={setSelected}
+              myList={myList}
+              onAdd={handleAdd}
+              onRemove={handleRemove}
             />
           ))}
       </section>
@@ -102,7 +103,13 @@ const HomeScreen = ({ user, tab = 'home' }) => {
           created for learning purposes.
         </p>
       </footer>
-      <MovieDetails movie={selected} onClose={() => setSelected(null)} onAdd={handleAdd} />
+      <MovieDetails
+        movie={selected}
+        onClose={() => setSelected(null)}
+        inList={selected ? isInList(selected, myList) : false}
+        onAdd={handleAdd}
+        onRemove={handleRemove}
+      />
     </>
   );
 };

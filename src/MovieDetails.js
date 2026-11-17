@@ -4,7 +4,7 @@ import './MovieDetails.scss';
 
 // Pop-up with more information about one movie or series.
 // Closes on the X button, a click outside the box, or the Escape key.
-const MovieDetails = ({ movie, onClose, onAdd, onRemove }) => {
+const MovieDetails = ({ movie, onClose, inList, onAdd, onRemove }) => {
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -46,14 +46,13 @@ const MovieDetails = ({ movie, onClose, onAdd, onRemove }) => {
           <p className='movieDetails__overview'>
             {movie.overview || 'No description available.'}
           </p>
-          {onAdd && (
-            <button className='movieDetails__action' onClick={() => onAdd(movie)}>
-              <FaPlus /> Add to My List
-            </button>
-          )}
-          {onRemove && (
+          {inList ? (
             <button className='movieDetails__action' onClick={() => onRemove(movie)}>
               <FaMinus /> Remove from My List
+            </button>
+          ) : (
+            <button className='movieDetails__action' onClick={() => onAdd(movie)}>
+              <FaPlus /> Add to My List
             </button>
           )}
         </div>

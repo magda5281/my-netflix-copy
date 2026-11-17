@@ -52,10 +52,10 @@ function App() {
           <SignupScreen />
         ) : (
           <Routes>
-            <Route path='/' element={<HomeScreen user={user} tab='home' />} />
-            <Route path='/tv' element={<HomeScreen user={user} tab='tv' />} />
-            <Route path='/movies' element={<HomeScreen user={user} tab='movies' />} />
-            <Route path='/new' element={<HomeScreen user={user} tab='new' />} />
+            <Route path='/' element={<HomeScreen user={user} myList={myList} tab='home' />} />
+            <Route path='/tv' element={<HomeScreen user={user} myList={myList} tab='tv' />} />
+            <Route path='/movies' element={<HomeScreen user={user} myList={myList} tab='movies' />} />
+            <Route path='/new' element={<HomeScreen user={user} myList={myList} tab='new' />} />
             <Route
               exact
               path='/profile'

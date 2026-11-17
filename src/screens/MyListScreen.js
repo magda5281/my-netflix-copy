@@ -11,7 +11,7 @@ const MyListScreen = ({ myList }) => {
   const [selected, setSelected] = useState(null);
 
   const handleRemove = (movie) => {
-    removeFromList(movie);
+    removeFromList(movie, myList);
     setSelected(null);
   };
 
@@ -44,7 +44,7 @@ const MyListScreen = ({ myList }) => {
                 <MovieInfo
                   movie={item}
                   className={isHovered ? 'visible' : 'hidden'}
-                  onRemove={removeFromList}
+                  onRemove={handleRemove}
                   onShowDetails={setSelected}
                   showPar={false}
                 />
@@ -53,7 +53,7 @@ const MyListScreen = ({ myList }) => {
           })}
         </div>
       </section>
-      <MovieDetails movie={selected} onClose={() => setSelected(null)} onRemove={handleRemove} />
+      <MovieDetails movie={selected} onClose={() => setSelected(null)} inList={true} onRemove={handleRemove} />
     </>
   );
 };
