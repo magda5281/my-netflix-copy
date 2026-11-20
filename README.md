@@ -6,8 +6,7 @@ Reelbox is a streaming-service-style web app for browsing films and series and s
 
 ## 🔗 Links
 
-- [Live Project](https://my-netflix-copy.web.app/)
-
+- [Live Project](https://reelbox-af491.web.app/)
 - [GitHub Repository](https://github.com/magda5281/my-netflix-copy)
 
 ## 🚀 Features
